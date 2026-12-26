@@ -6,16 +6,16 @@
 cmake_minimum_required(VERSION 3.22)
 project(ownaurrepos_tests VERSION 1.0.0 LANGUAGES NONE)
 
-set(OAR_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_AurPackages" CACHE PATH
-    "Path of the package recipes repository (src_AurPackages)")
+set(OAR_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/recipes" CACHE PATH
+    "Folder with the package recipes (moved here from src_AurPackages)")
 set(OAR_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_AurPackages" CACHE PATH
     "Path of the documentation repository (doc_AurPackages)")
 get_filename_component(OAR_SRC_DIR "${OAR_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(OAR_DOC_DIR "${OAR_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${OAR_SRC_DIR}/badged-bin/PKGBUILD")
   message(FATAL_ERROR
-    "test_AurPackages: the recipes (src_AurPackages) were not found at '${OAR_SRC_DIR}'.\n"
-    "Clone/place src_AurPackages next to test_AurPackages, or pass -DOAR_SRC_DIR=/path/to/src_AurPackages.")
+    "test_AurPackages: the recipes were not found at '${OAR_SRC_DIR}'.\n"
+    "Pass -DOAR_SRC_DIR=/path/to/recipes.")
 endif()
 if(NOT EXISTS "${OAR_DOC_DIR}/AGENTS.md")
   message(STATUS "test_AurPackages: doc_AurPackages not found at '${OAR_DOC_DIR}' (no test needs it).")
